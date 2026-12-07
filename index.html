@@ -1,1 +1,242 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethos Insight — Anàlisi social amb perspectiva ètica</title>
+<meta name="description" content="Ethos Insight és una iniciativa d'anàlisi social amb perspectiva ètica desenvolupada per Marc Hernàndez.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1d29;
+    --paper:#faf8f4;
+    --accent:#8c5e3c;
+    --muted:#6b6f7d;
+    --line:#e6e1d8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  header{
+    max-width:960px;margin:0 auto;padding:2rem 1.5rem 0;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+  }
+  .brand{font-family:'Fraunces',serif;font-size:1.35rem;font-weight:600;letter-spacing:.02em}
+  .brand span{color:var(--accent)}
+  nav.lang{display:flex;gap:.4rem;flex-wrap:wrap}
+  nav.lang button{
+    font:inherit;font-size:.8rem;padding:.35rem .7rem;border-radius:999px;
+    border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;
+    transition:all .2s;
+  }
+  nav.lang button:hover{border-color:var(--accent);color:var(--accent)}
+  nav.lang button.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  main{max-width:960px;margin:0 auto;padding:2rem 1.5rem 4rem}
+  section{margin-top:3.5rem}
+  h1{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.15;max-width:20ch;
+  }
+  h2{
+    font-family:'Fraunces',serif;font-weight:600;font-size:1.5rem;
+    margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem;
+  }
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .lead{font-size:1.1rem;color:var(--muted);max-width:60ch;margin-top:1.25rem}
+  ul.projects{list-style:none;display:grid;gap:1rem}
+  ul.projects li{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:1.25rem 1.5rem;transition:box-shadow .2s,border-color .2s;
+  }
+  ul.projects li:hover{border-color:var(--accent);box-shadow:0 6px 24px rgba(28,29,41,.07)}
+  .proj-title{font-weight:600;font-size:1.05rem}
+  .proj-title a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;transition:border-color .2s}
+  .proj-title a:hover{border-bottom-color:var(--accent)}
+  .proj-sub{color:var(--muted);font-size:.95rem;margin-top:.35rem}
+  .proj-sub a{color:var(--accent);text-decoration:none}
+  .proj-sub a:hover{text-decoration:underline}
+  .contact a{
+    color:var(--accent);text-decoration:none;font-weight:500;
+    border-bottom:1px solid var(--accent);
+  }
+  footer{
+    border-top:1px solid var(--line);margin-top:4rem;padding:1.5rem;
+    text-align:center;color:var(--muted);font-size:.85rem;
+  }
+</style>
+</head>
+<body>
 
+<header>
+  <div class="brand">Ethos <span>Insight</span></div>
+  <nav class="lang" aria-label="Idioma / Language / Idioma / Langue / Lingua">
+    <button data-lang="ca" class="active">CA</button>
+    <button data-lang="es">ES</button>
+    <button data-lang="en">EN</button>
+    <button data-lang="pt">PT</button>
+    <button data-lang="fr">FR</button>
+    <button data-lang="it">IT</button>
+  </nav>
+</header>
+
+<main>
+  <section id="about">
+    <h1 data-i18n="title"></h1>
+    <p class="lead" data-i18n="lead"></p>
+  </section>
+
+  <section id="projects">
+    <h2 data-i18n="projectsTitle"></h2>
+    <ul class="projects" id="projectsList"></ul>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 data-i18n="contactTitle"></h2>
+    <p data-i18n="contactBody"></p>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> Ethos Insight · Marc Hernández
+</footer>
+
+<script>
+const I18N = {
+  ca: {
+    title: "Anàlisi social amb perspectiva ètica",
+    lead: "Ethos Insight és una iniciativa d'anàlisi social amb perspectiva ètica desenvolupada per Marc Hernàndez.",
+    projectsTitle: "Projectes",
+    contactTitle: "Contacte",
+    contactBody: 'Ethos Insight · <a href="mailto:insightethos@gmail.com">insightethos@gmail.com</a>',
+    projects: [
+      { org: "RTVV Àpunt", desc: "Estudi sociològic d'Apunts de Llengua", url: "https://www.apuntsdellengua.es/" },
+      { org: "Fundació Nexe", desc: "Observatori del valencià", url: "https://fundacionexe.org/observatorivalencia/",
+        extra: "Estudi oficines de promoció del valencià" },
+      { org: "CEMEI (Brasil)", desc: "Rede Observatorio de Igualdade Educativa Inclusiva", url: "https://cemei.vercel.app/" },
+      { org: "Ajuntament de Manises", desc: "Observatori d'Igualtat Educativa", url: null },
+      { org: "ACICOM", desc: "Suport de diversos projectes", url: "https://acicom.org/" }
+    ]
+  },
+  es: {
+    title: "Análisis social con perspectiva ética",
+    lead: "Ethos Insight es una iniciativa de análisis social con perspectiva ética desarrollada por Marc Hernández.",
+    projectsTitle: "Proyectos",
+    contactTitle: "Contacto",
+    contactBody: 'Ethos Insight · <a href="mailto:insightethos@gmail.com">insightethos@gmail.com</a>',
+    projects: [
+      { org: "RTVV Àpunt", desc: "Estudio sociológico de Apunts de Llengua", url: "https://www.apuntsdellengua.es/" },
+      { org: "Fundación Nexe", desc: "Observatorio del valenciano", url: "https://fundacionexe.org/observatorivalencia/",
+        extra: "Estudio oficinas de promoción del valenciano" },
+      { org: "CEMEI (Brasil)", desc: "Rede Observatorio de Igualdade Educativa Inclusiva", url: "https://cemei.vercel.app/" },
+      { org: "Ayuntamiento de Manises", desc: "Observatorio de Igualdad Educativa", url: null },
+      { org: "ACICOM", desc: "Apoyo a diversos proyectos", url: "https://acicom.org/" }
+    ]
+  },
+  en: {
+    title: "Social analysis with an ethical perspective",
+    lead: "Ethos Insight is a social analysis initiative with an ethical perspective developed by Marc Hernández.",
+    projectsTitle: "Projects",
+    contactTitle: "Contact",
+    contactBody: 'Ethos Insight · <a href="mailto:insightethos@gmail.com">insightethos@gmail.com</a>',
+    projects: [
+      { org: "RTVV Àpunt", desc: "Sociological study of Apunts de Llengua", url: "https://www.apuntsdellengua.es/" },
+      { org: "Nexe Foundation", desc: "Observatory of Valencian", url: "https://fundacionexe.org/observatorivalencia/",
+        extra: "Study of Valencian promotion offices" },
+      { org: "CEMEI (Brazil)", desc: "Rede Observatorio de Igualdade Educativa Inclusiva", url: "https://cemei.vercel.app/" },
+      { org: "Manises Town Council", desc: "Observatory of Educational Equality", url: null },
+      { org: "ACICOM", desc: "Support for various projects", url: "https://acicom.org/" }
+    ]
+  },
+  pt: {
+    title: "Análise social com perspectiva ética",
+    lead: "Ethos Insight é uma iniciativa de análise social com perspectiva ética desenvolvida por Marc Hernández.",
+    projectsTitle: "Projetos",
+    contactTitle: "Contato",
+    contactBody: 'Ethos Insight · <a href="mailto:insightethos@gmail.com">insightethos@gmail.com</a>',
+    projects: [
+      { org: "RTVV Àpunt", desc: "Estudo sociológico de Apunts de Llengua", url: "https://www.apuntsdellengua.es/" },
+      { org: "Fundação Nexe", desc: "Observatório do valenciano", url: "https://fundacionexe.org/observatorivalencia/",
+        extra: "Estudo dos escritórios de promoção do valenciano" },
+      { org: "CEMEI (Brasil)", desc: "Rede Observatorio de Igualdade Educativa Inclusiva", url: "https://cemei.vercel.app/" },
+      { org: "Ajuntament de Manises", desc: "Observatório de Igualdade Educativa", url: null },
+      { org: "ACICOM", desc: "Apoio a diversos projetos", url: "https://acicom.org/" }
+    ]
+  },
+  fr: {
+    title: "Analyse sociale avec une perspective éthique",
+    lead: "Ethos Insight est une initiative d'analyse sociale avec une perspective éthique développée par Marc Hernández.",
+    projectsTitle: "Projets",
+    contactTitle: "Contact",
+    contactBody: 'Ethos Insight · <a href="mailto:insightethos@gmail.com">insightethos@gmail.com</a>',
+    projects: [
+      { org: "RTVV Àpunt", desc: "Étude sociologique d'Apunts de Llengua", url: "https://www.apuntsdellengua.es/" },
+      { org: "Fondation Nexe", desc: "Observatoire du valencien", url: "https://fundacionexe.org/observatorivalencia/",
+        extra: "Étude des bureaux de promotion du valencien" },
+      { org: "CEMEI (Brésil)", desc: "Rede Observatorio de Igualdade Educativa Inclusiva", url: "https://cemei.vercel.app/" },
+      { org: "Ajuntament de Manises", desc: "Observatoire de l'Égalité Éducative", url: null },
+      { org: "ACICOM", desc: "Soutien à divers projets", url: "https://acicom.org/" }
+    ]
+  },
+  it: {
+    title: "Analisi sociale con prospettiva etica",
+    lead: "Ethos Insight è un'iniziativa di analisi sociale con prospettiva etica sviluppata da Marc Hernández.",
+    projectsTitle: "Progetti",
+    contactTitle: "Contatto",
+    contactBody: 'Ethos Insight · <a href="mailto:insightethos@gmail.com">insightethos@gmail.com</a>',
+    projects: [
+      { org: "RTVV Àpunt", desc: "Studio sociologico di Apunts de Llengua", url: "https://www.apuntsdellengua.es/" },
+      { org: "Fondazione Nexe", desc: "Osservatorio del valenciano", url: "https://fundacionexe.org/observatorivalencia/",
+        extra: "Studio degli uffici di promozione del valenciano" },
+      { org: "CEMEI (Brasile)", desc: "Rede Observatorio de Igualdade Educativa Inclusiva", url: "https://cemei.vercel.app/" },
+      { org: "Ajuntament de Manises", desc: "Osservatorio dell'Uguaglianza Educativa", url: null },
+      { org: "ACICOM", desc: "Supporto a diversi progetti", url: "https://acicom.org/" }
+    ]
+  }
+};
+
+function render(lang){
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.innerHTML = t[el.dataset.i18n];
+  });
+  const list = document.getElementById("projectsList");
+  list.innerHTML = "";
+  t.projects.forEach(p => {
+    const li = document.createElement("li");
+    const titleHtml = p.url
+      ? `<a href="${p.url}" target="_blank" rel="noopener">${p.org}</a>`
+      : p.org;
+    let sub = p.desc;
+    if (p.extra) sub += " · " + p.extra;
+    li.innerHTML = `<div class="proj-title">${titleHtml}</div><div class="proj-sub">${sub}</div>`;
+    list.appendChild(li);
+  });
+  document.querySelectorAll("nav.lang button").forEach(b => {
+    b.classList.toggle("active", b.dataset.lang === lang);
+  });
+  try { localStorage.setItem("ethos-lang", lang); } catch(e) {}
+}
+
+document.querySelectorAll("nav.lang button").forEach(b => {
+  b.addEventListener("click", () => render(b.dataset.lang));
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+let initial = "ca";
+try {
+  const saved = localStorage.getItem("ethos-lang");
+  if (saved && I18N[saved]) initial = saved;
+} catch(e) {}
+render(initial);
+</script>
+
+</body>
+</html>
