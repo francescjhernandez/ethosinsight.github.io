@@ -4,275 +4,309 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ethos Insight — Anàlisi social amb perspectiva ètica</title>
-  <meta name="description" content="Ethos Insight és una iniciativa d'anàlisi social amb perspectiva ètica desenvolupada per Marc Hernàndez.">
-  <meta name="theme-color" content="#f6f5f0">
-  <link rel="icon" href="ethos-insight-logo.png" type="image/png">
+  <meta name="description" content="Ethos Insight desenvolupa estudis i observatoris sobre llengua i educació amb una perspectiva ética orientada a la igualtat i la utilitat pública.">
+  <meta name="theme-color" content="#f6f6f6">
+  <link rel="icon" href="favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primitive-paper: oklch(0.972 0.009 85);
-      --primitive-ink: oklch(0.21 0.012 264);
-      --primitive-muted: oklch(0.46 0.014 80);
-      --primitive-line: oklch(0.86 0.018 80);
-      --primitive-accent: oklch(0.55 0.14 37.77);
+      --primitive-paper: oklch(0.967 0 0);
+      --primitive-ink: oklch(0.22 0 0);
+      --primitive-muted: oklch(0.45 0 0);
+      --primitive-line: oklch(0.84 0 0);
+      --primitive-accent: oklch(0.51 0.2 29);
+      --primitive-dark-muted: oklch(0.82 0 0);
       --surface: var(--primitive-paper);
       --text: var(--primitive-ink);
       --text-muted: var(--primitive-muted);
-      --divider: var(--primitive-line);
+      --line: var(--primitive-line);
       --accent: var(--primitive-accent);
-      --header-surface: color-mix(in oklch, var(--surface) 94%, transparent);
-      --focus-ring: var(--primitive-accent);
-      --content-width: 1080px;
+      --dark-text: var(--primitive-paper);
+      --dark-muted: var(--primitive-dark-muted);
+      --header-surface: color-mix(in oklch, var(--surface) 96%, transparent);
+      --max-width: 1240px;
     }
-
     *, *::before, *::after { box-sizing: border-box; }
     * { margin: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 128px; }
     body {
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       background: var(--surface);
       color: var(--text);
-      font-family: "Manrope", sans-serif;
+      font-family: "DM Sans", sans-serif;
       font-size: 16px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
     img { display: block; max-width: 100%; }
     a { color: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
     button { font: inherit; }
-    :focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 5px;
-    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
     ::selection { background: color-mix(in oklch, var(--accent) 20%, var(--surface)); }
 
     .site-header {
       position: sticky;
       top: 0;
       z-index: 10;
-      border-bottom: 1px solid color-mix(in oklch, var(--divider) 70%, transparent);
       background: var(--header-surface);
-      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
     }
     .header-inner {
-      width: min(100%, var(--content-width));
-      min-height: 100px;
+      width: min(100%, var(--max-width));
+      min-height: 104px;
       margin: 0 auto;
       padding: 20px 32px;
-      display: flex;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      justify-content: space-between;
       gap: 32px;
     }
-    .brand {
-      display: inline-flex;
-      align-items: center;
+    .brand { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+    .brand img { width: 244px; height: auto; mix-blend-mode: multiply; }
+    .primary-tabs { display: flex; justify-content: center; align-items: center; gap: 28px; }
+    .primary-tabs button {
+      position: relative;
       min-height: 44px;
-      text-decoration: none;
-    }
-    .brand img { width: 270px; height: auto; mix-blend-mode: multiply; }
-    .lang {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .lang button {
-      min-width: 44px;
-      min-height: 44px;
-      padding: 8px 10px;
+      padding: 8px 0;
       border: 0;
-      border-radius: 0;
       background: transparent;
       color: var(--text-muted);
       cursor: pointer;
-      font-size: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 180ms ease-out;
+    }
+    .primary-tabs button::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 4px;
+      left: 0;
+      height: 1px;
+      background: var(--text);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease-out;
+    }
+    .primary-tabs button:hover, .primary-tabs button[aria-selected="true"] { color: var(--text); }
+    .primary-tabs button[aria-selected="true"]::after { transform: scaleX(1); }
+    .lang { display: flex; gap: 2px; }
+    .lang button {
+      min-width: 36px;
+      min-height: 44px;
+      padding: 8px 5px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       transition: color 180ms ease-out, background-color 180ms ease-out;
     }
     .lang button:hover { color: var(--accent); }
-    .lang button:active { background: color-mix(in oklch, var(--divider) 55%, transparent); }
-    .lang button.active {
-      background: var(--text);
-      color: var(--surface);
-    }
+    .lang button.active { background: var(--text); color: var(--surface); }
 
-    main {
-      width: min(100%, var(--content-width));
-      flex: 1;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-    .hero {
-      position: relative;
-      padding: 104px 0 120px;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: 112px;
-      left: 0;
-      width: 12px;
-      height: 12px;
-      background: var(--accent);
-    }
-    h1, h2 { font-family: "Fraunces", serif; }
-    h1 {
-      max-width: 15ch;
-      margin-left: clamp(32px, 8vw, 96px);
-      font-size: clamp(2.8rem, 6vw, 5rem);
-      font-weight: 500;
-      letter-spacing: -0.045em;
-      line-height: 1.04;
-      text-wrap: balance;
-    }
-    .lead {
-      max-width: 56ch;
-      margin-top: 32px;
-      margin-left: clamp(32px, 19vw, 216px);
-      color: var(--text-muted);
-      font-size: clamp(1.05rem, 1.8vw, 1.2rem);
-      line-height: 1.7;
-    }
-    .content-section { padding-bottom: 112px; }
-    .section-layout {
-      display: grid;
-      grid-template-columns: minmax(140px, 1fr) minmax(0, 3fr);
-      gap: 48px;
-      align-items: start;
-    }
-    h2 {
-      padding-top: 22px;
-      font-size: 1.65rem;
-      font-weight: 500;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-    }
-    .projects { list-style: none; }
-    .projects li { border-top: 1px solid var(--divider); }
-    .projects li:last-child { border-bottom: 1px solid var(--divider); }
-    .project-row {
-      display: grid;
-      grid-template-columns: minmax(150px, 0.85fr) minmax(0, 1.5fr) 24px;
-      gap: 24px;
-      align-items: center;
-      min-height: 116px;
-      padding: 24px 0;
-      text-decoration: none;
-    }
-    a.project-row { transition: color 180ms ease-out; }
-    a.project-row:hover { color: var(--accent); }
-    .project-org {
-      font-size: 1.08rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      line-height: 1.4;
-    }
-    .project-desc {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.6;
-      transition: color 180ms ease-out;
-    }
-    a.project-row:hover .project-desc { color: var(--text); }
-    .arrow {
-      width: 20px;
-      height: 20px;
-      justify-self: end;
-      transition: transform 180ms ease-out;
-    }
-    a.project-row:hover .arrow,
-    .contact-link:hover .arrow { transform: translate(3px, -3px); }
-
-    .contact-link {
+    main { width: min(100%, var(--max-width)); flex: 1; margin: 0 auto; padding: 0 32px; }
+    .tab-panel { padding: 72px 0 104px; }
+    .kicker {
       display: flex;
       align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .kicker::before { content: ""; width: 10px; height: 10px; flex: 0 0 auto; background: var(--accent); }
+    h1, h2, h3 { font-family: "Instrument Serif", serif; font-weight: 400; }
+    .presentation-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(280px, 5fr);
+      gap: 80px;
+      align-items: end;
+      padding-bottom: 88px;
+    }
+    .presentation-hero h1 {
+      max-width: 10ch;
+      margin-top: 28px;
+      font-size: clamp(4rem, 7.4vw, 6.8rem);
+      letter-spacing: -0.045em;
+      line-height: 0.94;
+      text-wrap: balance;
+    }
+    .hero-aside { padding-bottom: 8px; }
+    .hero-lead { max-width: 42ch; font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.55; }
+    .hero-note { max-width: 46ch; margin-top: 24px; color: var(--text-muted); font-size: 0.95rem; }
+    .presentation-copy {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 80px;
+      padding: 56px 0;
+      border-top: 1px solid var(--line);
+    }
+    .presentation-copy h2 { max-width: 15ch; font-size: clamp(2.3rem, 4vw, 3.6rem); line-height: 1.05; }
+    .prose { max-width: 68ch; }
+    .prose p + p { margin-top: 20px; }
+    .prose p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.75; }
+    .ethics-block {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 80px;
+      margin-top: 40px;
+      padding: 56px;
+      background: var(--text);
+      color: var(--dark-text);
+    }
+    .ethics-block h2 { max-width: 14ch; font-size: clamp(2.3rem, 4vw, 3.7rem); line-height: 1.05; }
+    .ethics-block p { max-width: 60ch; color: var(--dark-muted); font-size: 1.08rem; line-height: 1.75; }
+    .ethics-block .kicker { grid-column: 1 / -1; color: var(--dark-muted); }
+
+    .section-heading { display: grid; grid-template-columns: minmax(0, 7fr) minmax(280px, 5fr); gap: 80px; align-items: end; }
+    .section-heading h2 { margin-top: 24px; font-size: clamp(3.8rem, 7vw, 6rem); line-height: 0.95; }
+    .section-intro { max-width: 48ch; color: var(--text-muted); font-size: 1.05rem; }
+    .project-browser { display: grid; grid-template-columns: minmax(240px, 4fr) minmax(0, 8fr); gap: 72px; margin-top: 72px; }
+    .project-tabs { border-top: 1px solid var(--text); }
+    .project-tabs button {
+      width: 100%;
+      min-height: 72px;
+      display: grid;
+      grid-template-columns: 10px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+      padding: 16px 0;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--text-muted);
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.96rem;
+      line-height: 1.4;
+      transition: color 180ms ease-out, padding-left 180ms ease-out;
+    }
+    .project-tabs button::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 180ms ease-out, transform 180ms ease-out;
+    }
+    .project-tabs button:hover { color: var(--text); padding-left: 4px; }
+    .project-tabs button[aria-selected="true"] { color: var(--text); font-weight: 700; }
+    .project-tabs button[aria-selected="true"]::before { opacity: 1; transform: scale(1); }
+    .project-detail { min-height: 460px; padding-top: 24px; border-top: 1px solid var(--text); }
+    .project-meta { display: flex; justify-content: space-between; gap: 24px; color: var(--text-muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .project-detail h3 { max-width: 16ch; margin-top: 40px; font-size: clamp(3rem, 5vw, 4.8rem); line-height: 0.98; }
+    .project-summary { max-width: 62ch; margin-top: 32px; font-size: 1.12rem; line-height: 1.75; }
+    .project-ethics { max-width: 62ch; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .project-ethics h4 { color: var(--text-muted); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .project-ethics p { margin-top: 12px; color: var(--text-muted); line-height: 1.7; }
+    .project-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 32px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+    .project-link:hover { color: var(--accent); }
+    .project-link svg { width: 18px; height: 18px; transition: transform 180ms ease-out; }
+    .project-link:hover svg { transform: translate(3px, -3px); }
+
+    .contact-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 80px; }
+    .contact-layout h2 { max-width: 10ch; margin-top: 28px; font-size: clamp(4rem, 7vw, 6.5rem); line-height: 0.95; }
+    .contact-main { padding-top: 44px; }
+    .contact-main > p { max-width: 52ch; color: var(--text-muted); font-size: 1.1rem; line-height: 1.75; }
+    .email-label { display: block; margin-top: 64px; color: var(--text-muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .email-link {
+      display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 24px;
-      min-height: 116px;
+      margin-top: 12px;
       padding: 24px 0;
-      border-top: 1px solid var(--divider);
-      border-bottom: 1px solid var(--divider);
-      font-family: "Fraunces", serif;
-      font-size: clamp(1.35rem, 3vw, 2.15rem);
-      font-weight: 500;
-      letter-spacing: -0.025em;
-      line-height: 1.3;
+      border-top: 1px solid var(--text);
+      border-bottom: 1px solid var(--text);
+      font-family: "Instrument Serif", serif;
+      font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+      line-height: 1.2;
       text-decoration: none;
       overflow-wrap: anywhere;
       transition: color 180ms ease-out;
     }
-    .contact-link:hover { color: var(--accent); }
-    .contact-link .arrow { width: 26px; height: 26px; flex: 0 0 auto; }
-
+    .email-link:hover { color: var(--accent); }
+    .email-link svg { width: 26px; height: 26px; flex: 0 0 auto; }
     footer {
-      width: min(100%, var(--content-width));
+      width: min(100%, var(--max-width));
       margin: 0 auto;
       padding: 0 32px 40px;
       display: flex;
       justify-content: space-between;
       gap: 24px;
       color: var(--text-muted);
-      font-size: 0.8rem;
-      letter-spacing: 0.02em;
+      font-size: 0.78rem;
     }
 
+    @media (max-width: 1040px) {
+      .header-inner { grid-template-columns: auto auto; gap: 16px 24px; }
+      .primary-tabs { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+      .lang { justify-self: end; }
+      .presentation-hero, .section-heading { gap: 48px; }
+      .presentation-copy, .ethics-block, .contact-layout { gap: 48px; }
+      .project-browser { gap: 48px; }
+    }
     @media (max-width: 760px) {
-      html { scroll-padding-top: 156px; }
-      .header-inner {
-        min-height: 0;
-        padding: 16px 20px 12px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-      }
-      .brand img { width: min(250px, 72vw); }
-      .lang {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 0;
-      }
-      .lang button { min-width: 0; padding-inline: 4px; }
+      html { scroll-padding-top: 196px; }
+      .header-inner { padding: 14px 20px 10px; gap: 8px 12px; }
+      .brand img { width: min(180px, 42vw); }
+      .lang { display: grid; grid-template-columns: repeat(3, 44px); gap: 0; }
+      .lang button { min-width: 44px; min-height: 44px; }
+      .primary-tabs { gap: 24px; overflow-x: auto; }
+      .primary-tabs button { flex: 0 0 auto; font-size: 0.84rem; }
       main { padding: 0 20px; }
-      .hero { padding: 64px 0 80px; }
-      .hero::before { display: none; }
-      h1 { margin-left: 0; font-size: clamp(2.55rem, 12vw, 4rem); }
-      .lead { margin: 24px 0 0; font-size: 1.05rem; }
-      .content-section { padding-bottom: 80px; }
-      .section-layout { display: block; }
-      h2 { padding-top: 0; margin-bottom: 28px; }
-      .project-row {
-        grid-template-columns: minmax(0, 1fr) 24px;
-        gap: 8px 16px;
-        min-height: 0;
-        padding: 24px 0;
-      }
-      .project-org { grid-column: 1; grid-row: 1; }
-      .project-desc { grid-column: 1 / -1; grid-row: 2; }
-      .project-row .arrow { grid-column: 2; grid-row: 1; }
-      .contact-link { min-height: 96px; font-size: clamp(1rem, 4.5vw, 1.35rem); gap: 12px; }
-      .contact-link .arrow { width: 20px; height: 20px; }
+      .tab-panel { padding: 48px 0 72px; }
+      .presentation-hero, .presentation-copy, .ethics-block, .section-heading, .contact-layout { grid-template-columns: 1fr; gap: 32px; }
+      .presentation-hero { padding-bottom: 56px; }
+      .presentation-hero h1 { font-size: clamp(3.65rem, 17vw, 5.2rem); }
+      .hero-aside { padding-bottom: 0; }
+      .presentation-copy { padding: 40px 0; }
+      .ethics-block { margin-top: 24px; padding: 32px 24px; }
+      .ethics-block .kicker { grid-column: auto; }
+      .section-heading h2 { font-size: 4.5rem; }
+      .project-browser { grid-template-columns: 1fr; gap: 40px; margin-top: 48px; }
+      .project-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+      .project-tabs button { min-height: 76px; font-size: 0.85rem; }
+      .project-detail { min-height: 0; }
+      .project-detail h3 { margin-top: 32px; }
+      .project-meta { flex-direction: column; gap: 6px; }
+      .contact-main { padding-top: 0; }
+      .email-label { margin-top: 40px; }
+      .email-link { font-size: clamp(1.45rem, 7vw, 2.2rem); }
       footer { padding: 0 20px 32px; flex-direction: column; gap: 4px; }
     }
-
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#about" aria-label="Ethos Insight">
+      <a class="brand" href="#presentacion" aria-label="Ethos Insight">
         <img src="ethos-insight-logo.png" alt="Ethos Insight" width="3236" height="506">
       </a>
+      <nav class="primary-tabs" role="tablist" aria-label="Secciones">
+        <button type="button" id="section-tab-presentacion" role="tab" aria-selected="true" aria-controls="presentacion" tabindex="0" data-section="presentacion" data-i18n="navPresentation">Presentació</button>
+        <button type="button" id="section-tab-proyectos" role="tab" aria-selected="false" aria-controls="proyectos" tabindex="-1" data-section="proyectos" data-i18n="navProjects">Projectes</button>
+        <button type="button" id="section-tab-contacto" role="tab" aria-selected="false" aria-controls="contacto" tabindex="-1" data-section="contacto" data-i18n="navContact">Contacte</button>
+      </nav>
       <nav class="lang" aria-label="Idioma / Language / Langue / Lingua">
         <button type="button" data-lang="ca" class="active" aria-pressed="true">CA</button>
         <button type="button" data-lang="es" aria-pressed="false">ES</button>
@@ -285,185 +319,382 @@
   </header>
 
   <main>
-    <section id="about" class="hero" aria-labelledby="page-title">
-      <h1 id="page-title" data-i18n="title">Anàlisi social amb perspectiva ètica</h1>
-      <p class="lead" data-i18n="lead">Ethos Insight és una iniciativa d'anàlisi social amb perspectiva ètica desenvolupada per Marc Hernàndez.</p>
-    </section>
-
-    <section id="projects" class="content-section" aria-labelledby="projects-title">
-      <div class="section-layout">
-        <h2 id="projects-title" data-i18n="projectsTitle">Projectes</h2>
-        <ul class="projects" id="projectsList">
-          <li><a class="project-row" href="https://www.apuntsdellengua.es/" target="_blank" rel="noopener"><span class="project-org">RTVV Àpunt</span><span class="project-desc">Estudi sociològic d'Apunts de Llengua</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
-          <li><a class="project-row" href="https://fundacionexe.org/observatorivalencia/" target="_blank" rel="noopener"><span class="project-org">Fundació Nexe</span><span class="project-desc">Observatori del valencià · Estudi oficines de promoció del valencià</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
-          <li><a class="project-row" href="https://cemei.vercel.app/" target="_blank" rel="noopener"><span class="project-org">CEMEI (Brasil)</span><span class="project-desc">Rede Observatorio de Igualdade Educativa Inclusiva</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
-          <li><div class="project-row"><span class="project-org">Ajuntament de Manises</span><span class="project-desc">Observatori d'Igualtat Educativa</span></div></li>
-          <li><a class="project-row" href="https://acicom.org/" target="_blank" rel="noopener"><span class="project-org">ACICOM</span><span class="project-desc">Suport de diversos projectes</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
-        </ul>
+    <section class="tab-panel" id="presentacion" role="tabpanel" aria-labelledby="section-tab-presentacion">
+      <div class="presentation-hero">
+        <div>
+          <p class="kicker" data-i18n="heroKicker">Anàlisi social · Perspectiva ètica</p>
+          <h1 data-i18n="heroTitle">Analitzar la realitat. Actuar amb criteri ètic.</h1>
+        </div>
+        <div class="hero-aside">
+          <p class="hero-lead" data-i18n="heroLead">Ethos Insight és una iniciativa d’anàlisi social desenvolupada per Marc Hernàndez que estudia la llengua i l’educació com a espais de participació, igualtat i convivència.</p>
+          <p class="hero-note" data-i18n="heroNote">Estudis sociològics, observatoris i col·laboracions institucionals amb una mateixa vocació: comprendre per aportar valor públic.</p>
+        </div>
+      </div>
+      <div class="presentation-copy">
+        <h2 data-i18n="presentationTitle">Projectes que connecten evidència i compromís social.</h2>
+        <div class="prose">
+          <p data-i18n="presentationP1">Des de l’estudi sociològic d’Apunts de Llengua fins als observatoris del valencià i de la igualtat educativa, Ethos Insight desenvolupa projectes que permeten mirar amb atenció fenomenes complexos: com es promou una llengua, quines desigualtats travessen l’educació i de quina manera les institucions poden respondre-hi.</p>
+          <p data-i18n="presentationP2">La col·laboració amb RTVV Àpunt, la Fundació Nexe, el CEMEI del Brasil, l’Ajuntament de Manises i ACICOM articula una trajectòria diversa amb un mateix punt de partida: cada dada remet a persones, contexts i decisions públiques.</p>
+        </div>
+      </div>
+      <div class="ethics-block">
+        <p class="kicker" data-i18n="ethicsKicker">Perspectiva ètica</p>
+        <h2 data-i18n="ethicsTitle">La perspectiva ètica no és un afegit.</h2>
+        <p data-i18n="ethicsBody">És el criteri que orienta l’anàlisi: escoltar abans de concloure, fer visibles les desigualtats sense simplificar-les i convertir el coneixement en una eina útil per a la reflexió i l’acció. L’objectiu no és només descriure la realitat, sinó contribuir a interpretar-la amb rigor, respecte i responsabilitat social.</p>
       </div>
     </section>
 
-    <section id="contact" class="content-section" aria-labelledby="contact-title">
-      <div class="section-layout">
-        <h2 id="contact-title" data-i18n="contactTitle">Contacte</h2>
-        <a class="contact-link" href="mailto:marchernandezmontoro@gmail.com">
-          <span>marchernandezmontoro@gmail.com</span>
-          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-        </a>
+    <section class="tab-panel" id="proyectos" role="tabpanel" aria-labelledby="section-tab-proyectos" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="kicker" data-i18n="projectsKicker">Índex de projectes</p>
+          <h2 data-i18n="projectsTitle">Projectes</h2>
+        </div>
+        <p class="section-intro" data-i18n="projectsIntro">Cinc col·laboracions, una mateixa mirada: comprendre el context i posar l’anàlisi al servei de la igualtat, la llengua i l’educació.</p>
+      </div>
+      <div class="project-browser">
+        <div class="project-tabs" id="projectTabs" role="tablist" aria-label="Proyectos"></div>
+        <article class="project-detail" id="projectPanel" role="tabpanel" tabindex="0" aria-live="polite">
+          <div class="project-meta"><span id="projectNumber"></span><span id="projectField"></span></div>
+          <h3 id="projectName"></h3>
+          <p class="project-summary" id="projectSummary"></p>
+          <div class="project-ethics"><h4 data-i18n="projectEthicsLabel">Perspectiva ètica</h4><p id="projectEthics"></p></div>
+          <span id="projectLinkWrap"></span>
+        </article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="contacto" role="tabpanel" aria-labelledby="section-tab-contacto" hidden>
+      <div class="contact-layout">
+        <div>
+          <p class="kicker" data-i18n="contactKicker">Contacte</p>
+          <h2 data-i18n="contactTitle">Parlem del teu projecte.</h2>
+        </div>
+        <div class="contact-main">
+          <p data-i18n="contactBody">Si treballes en un observatori, un estudi social o una iniciativa educativa o lingüística, pots escriure a Ethos Insight per plantejar una col·laboració.</p>
+          <span class="email-label" data-i18n="emailLabel">Correu electrònic</span>
+          <a class="email-link" href="mailto:insightethos@gmail.com">
+            <span>insightethos@gmail.com</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <span>© <span id="year">2026</span> Ethos Insight</span>
-    <span>Marc Hernández</span>
-  </footer>
+  <footer><span>© <span id="year">2026</span> Ethos Insight</span><span>Marc Hernández</span></footer>
 
   <script>
     const I18N = {
       ca: {
-        title: "Anàlisi social amb perspectiva ètica",
-        lead: "Ethos Insight és una iniciativa d'anàlisi social amb perspectiva ètica desenvolupada per Marc Hernàndez.",
-        projectsTitle: "Projectes",
-        contactTitle: "Contacte",
+        navPresentation: "Presentació", navProjects: "Projectes", navContact: "Contacte",
+        heroKicker: "Anàlisi social · Perspectiva ètica",
+        heroTitle: "Analitzar la realitat. Actuar amb criteri ètic.",
+        heroLead: "Ethos Insight és una iniciativa d’anàlisi social desenvolupada per Marc Hernàndez que estudia la llengua i l’educació com a espais de participació, igualtat i convivència.",
+        heroNote: "Estudis sociològics, observatoris i col·laboracions institucionals amb una mateixa vocació: comprendre per aportar valor públic.",
+        presentationTitle: "Projectes que connecten evidència i compromís social.",
+        presentationP1: "Des de l’estudi sociològic d’Apunts de Llengua fins als observatoris del valencià i de la igualtat educativa, Ethos Insight desenvolupa projectes que permeten mirar amb atenció fenomenes complexos: com es promou una llengua, quines desigualtats travessen l’educació i de quina manera les institucions poden respondre-hi.",
+        presentationP2: "La col·laboració amb RTVV Àpunt, la Fundació Nexe, el CEMEI del Brasil, l’Ajuntament de Manises i ACICOM articula una trajectòria diversa amb un mateix punt de partida: cada dada remet a persones, contexts i decisions públiques.",
+        ethicsKicker: "Perspectiva ètica", ethicsTitle: "La perspectiva ètica no és un afegit.",
+        ethicsBody: "És el criteri que orienta l’anàlisi: escoltar abans de concloure, fer visibles les desigualtats sense simplificar-les i convertir el coneixement en una eina útil per a la reflexió i l’acció. L’objectiu no és només descriure la realitat, sinó contribuir a interpretar-la amb rigor, respecte i responsabilitat social.",
+        projectsKicker: "Índex de projectes", projectsTitle: "Projectes",
+        projectsIntro: "Cinc col·laboracions, una mateixa mirada: comprendre el context i posar l’anàlisi al servei de la igualtat, la llengua i l’educació.",
+        projectLabel: "Projecte", projectEthicsLabel: "Perspectiva ètica", visitProject: "Visitar el projecte",
+        contactKicker: "Contacte", contactTitle: "Parlem del teu projecte.",
+        contactBody: "Si treballes en un observatori, un estudi social o una iniciativa educativa o lingüística, pots escriure a Ethos Insight per plantejar una col·laboració.", emailLabel: "Correu electrònic",
         projects: [
-          { org: "RTVV Àpunt", desc: "Estudi sociològic d'Apunts de Llengua", url: "https://www.apuntsdellengua.es/" },
-          { org: "Fundació Nexe", desc: "Observatori del valencià", extra: "Estudi oficines de promoció del valencià", url: "https://fundacionexe.org/observatorivalencia/" },
-          { org: "CEMEI (Brasil)", desc: "Rede Observatorio de Igualdade Educativa Inclusiva", url: "https://cemei.vercel.app/" },
-          { org: "Ajuntament de Manises", desc: "Observatori d'Igualtat Educativa", url: null },
-          { org: "ACICOM", desc: "Suport de diversos projectes", url: "https://acicom.org/" }
+          { id: "apunt", org: "RTVV Àpunt", field: "Llengua i societat", url: "https://www.apuntsdellengua.es/", summary: "Estudi sociològic d’Apunts de Llengua. Una aproximació a la dimensió social del valencià a través d’un projecte audiovisual públic, posant l’accent en la relació entre llengua, institució i ciutadania.", ethics: "Apropar-se a la llengua com a pràctica social i com a dret col·lectiu, no només com a objecte d’estudi." },
+          { id: "nexe", org: "Fundació Nexe", field: "Política lingüística", url: "https://fundacionexe.org/observatorivalencia/", summary: "Observatori del valencià i estudi de les oficines de promoció del valencià. Dos treballs vinculats a la Fundació Nexe que permeten considerar tant l’evolució de la llengua com els dispositius públics que contribueixen a impulsar-la.", ethics: "Analitzar les polítiques lingüístiques tenint en compte la seua capacitat real per ampliar oportunitats i reduir barreres." },
+          { id: "cemei", org: "CEMEI (Brasil)", field: "Igualtat educativa", url: "https://cemei.vercel.app/", summary: "Rede Observatorio de Igualdade Educativa Inclusiva. Una iniciativa desenvolupada al Brasil que situa la igualtat i la inclusió al centre de l’observació educativa.", ethics: "Fer visibles les desigualtats educatives perquè puguen ser reconegudes, discutides i abordades des de la responsabilitat pública." },
+          { id: "manises", org: "Ajuntament de Manises", field: "Observació i educació", url: null, summary: "Observatori d’Igualtat Educativa de l’Ajuntament de Manises. Un projecte dedicat a l’anàlisi de la igualtat en l’àmbit educatiu i a la construcció d’una mirada més informada sobre el territori.", ethics: "Entendre l’educació com un espai on la igualtat ha de poder observar-se i qüestionar-se amb rigor." },
+          { id: "acicom", org: "ACICOM", field: "Col·laboració social", url: "https://acicom.org/", summary: "Suport a diversos projectes d’ACICOM. Una col·laboració transversal que incorpora l’anàlisi social i la perspectiva ètica a iniciatives diferents.", ethics: "Posar el coneixement al servei de projectes compartits, amb atenció al context i a la seua utilitat social." }
         ]
       },
       es: {
-        title: "Análisis social con perspectiva ética",
-        lead: "Ethos Insight es una iniciativa de análisis social con perspectiva ética desarrollada por Marc Hernández.",
-        projectsTitle: "Proyectos",
-        contactTitle: "Contacto",
+        navPresentation: "Presentación", navProjects: "Proyectos", navContact: "Contacto",
+        heroKicker: "Análisis social · Perspectiva ética",
+        heroTitle: "Analizar la realidad. Actuar con criterio ético.",
+        heroLead: "Ethos Insight es una iniciativa de análisis social desarrollada por Marc Hernández que estudia la lengua y la educación como espacios de participación, igualdad y convivencia.",
+        heroNote: "Estudios sociológicos, observatorios y colaboraciones institucionales con una misma vocación: comprender para aportar valor público.",
+        presentationTitle: "Proyectos que conectan evidencia y compromiso social.",
+        presentationP1: "Desde el estudio sociológico de Apunts de Llengua hasta los observatorios del valenciano y de la igualdad educativa, Ethos Insight desarrolla proyectos que permiten mirar con atención fenómenos complejos: cómo se promueve una lengua, qué desigualdades atraviesan la educación y de qué manera las instituciones pueden responder.",
+        presentationP2: "La colaboración con RTVV Àpunt, la Fundación Nexe, el CEMEI de Brasil, el Ayuntamiento de Manises y ACICOM articula una trayectoria diversa con un mismo punto de partida: cada dato remite a personas, contextos y decisiones públicas.",
+        ethicsKicker: "Perspectiva ética", ethicsTitle: "La perspectiva ética no es un añadido.",
+        ethicsBody: "Es el criterio que orienta el análisis: escuchar antes de concluir, hacer visibles las desigualdades sin simplificarlas y convertir el conocimiento en una herramienta útil para la reflexión y la acción. El objetivo no es solo describir la realidad, sino contribuir a interpretarla con rigor, respeto y responsabilidad social.",
+        projectsKicker: "Índice de proyectos", projectsTitle: "Proyectos",
+        projectsIntro: "Cinco colaboraciones, una misma mirada: comprender el contexto y poner el análisis al servicio de la igualdad, la lengua y la educación.",
+        projectLabel: "Proyecto", projectEthicsLabel: "Perspectiva ética", visitProject: "Visitar el proyecto",
+        contactKicker: "Contacto", contactTitle: "Hablemos de tu proyecto.",
+        contactBody: "Si trabajas en un observatorio, un estudio social o una iniciativa educativa o lingüística, puedes escribir a Ethos Insight para plantear una colaboración.", emailLabel: "Correo electrónico",
         projects: [
-          { org: "RTVV Àpunt", desc: "Estudio sociológico de Apunts de Llengua", url: "https://www.apuntsdellengua.es/" },
-          { org: "Fundación Nexe", desc: "Observatorio del valenciano", extra: "Estudio oficinas de promoción del valenciano", url: "https://fundacionexe.org/observatorivalencia/" },
-          { org: "CEMEI (Brasil)", desc: "Rede Observatorio de Igualdade Educativa Inclusiva", url: "https://cemei.vercel.app/" },
-          { org: "Ayuntamiento de Manises", desc: "Observatorio de Igualdad Educativa", url: null },
-          { org: "ACICOM", desc: "Apoyo a diversos proyectos", url: "https://acicom.org/" }
+          { id: "apunt", org: "RTVV Àpunt", field: "Lengua y sociedad", url: "https://www.apuntsdellengua.es/", summary: "Estudio sociológico de Apunts de Llengua. Una aproximación a la dimensión social del valenciano a través de un proyecto audiovisual público, con atención a la relación entre lengua, institución y ciudadanía.", ethics: "Acercarse a la lengua como práctica social y como derecho colectivo, no solo como objeto de estudio." },
+          { id: "nexe", org: "Fundación Nexe", field: "Política lingüística", url: "https://fundacionexe.org/observatorivalencia/", summary: "Observatorio del valenciano y estudio de las oficinas de promoción del valenciano. Dos trabajos vinculados a la Fundación Nexe que permiten considerar tanto la evolución de la lengua como los dispositivos públicos que contribuyen a impulsarla.", ethics: "Analizar las políticas lingüísticas teniendo en cuenta su capacidad real para ampliar oportunidades y reducir barreras." },
+          { id: "cemei", org: "CEMEI (Brasil)", field: "Igualdad educativa", url: "https://cemei.vercel.app/", summary: "Rede Observatorio de Igualdade Educativa Inclusiva. Una iniciativa desarrollada en Brasil que sitúa la igualdad y la inclusión en el centro de la observación educativa.", ethics: "Hacer visibles las desigualdades educativas para que puedan ser reconocidas, discutidas y abordadas desde la responsabilidad pública." },
+          { id: "manises", org: "Ayuntamiento de Manises", field: "Observación y educación", url: null, summary: "Observatorio de Igualdad Educativa del Ayuntamiento de Manises. Un proyecto dedicado al análisis de la igualdad en el ámbito educativo y a la construcción de una mirada más informada sobre el territorio.", ethics: "Entender la educación como un espacio donde la igualdad debe poder observarse y cuestionarse con rigor." },
+          { id: "acicom", org: "ACICOM", field: "Colaboración social", url: "https://acicom.org/", summary: "Apoyo a diversos proyectos de ACICOM. Una colaboración transversal que incorpora el análisis social y la perspectiva ética a distintas iniciativas.", ethics: "Poner el conocimiento al servicio de proyectos compartidos, con atención al contexto y a su utilidad social." }
         ]
       },
       en: {
-        title: "Social analysis with an ethical perspective",
-        lead: "Ethos Insight is a social analysis initiative with an ethical perspective developed by Marc Hernández.",
-        projectsTitle: "Projects",
-        contactTitle: "Contact",
+        navPresentation: "Introduction", navProjects: "Projects", navContact: "Contact",
+        heroKicker: "Social analysis · Ethical perspective",
+        heroTitle: "Understanding reality. Acting with ethical judgement.",
+        heroLead: "Ethos Insight is a social analysis initiative developed by Marc Hernández, exploring language and education as spaces for participation, equality and coexistence.",
+        heroNote: "Sociological studies, observatories and institutional collaborations sharing one purpose: understanding in order to create public value.",
+        presentationTitle: "Projects that connect evidence with social commitment.",
+        presentationP1: "From the sociological study of Apunts de Llengua to the observatories of Valencian and educational equality, Ethos Insight develops projects that look closely at complex issues: how a language is promoted, which inequalities run through education and how institutions can respond.",
+        presentationP2: "Collaborations with RTVV Àpunt, the Nexe Foundation, CEMEI in Brazil, Manises Town Council and ACICOM form a diverse trajectory with a common starting point: every piece of data relates to people, contexts and public decisions.",
+        ethicsKicker: "Ethical perspective", ethicsTitle: "The ethical perspective is not an add-on.",
+        ethicsBody: "It is the principle guiding the analysis: listening before drawing conclusions, making inequalities visible without oversimplifying them and turning knowledge into a useful tool for reflection and action. The aim is not only to describe reality, but to help interpret it with rigour, respect and social responsibility.",
+        projectsKicker: "Project index", projectsTitle: "Projects",
+        projectsIntro: "Five collaborations, one shared approach: understanding each context and placing analysis at the service of equality, language and education.",
+        projectLabel: "Project", projectEthicsLabel: "Ethical perspective", visitProject: "Visit the project",
+        contactKicker: "Contact", contactTitle: "Let’s talk about your project.",
+        contactBody: "If you work on an observatory, a social study or an educational or language initiative, you can write to Ethos Insight to propose a collaboration.", emailLabel: "Email",
         projects: [
-          { org: "RTVV Àpunt", desc: "Sociological study of Apunts de Llengua", url: "https://www.apuntsdellengua.es/" },
-          { org: "Nexe Foundation", desc: "Observatory of Valencian", extra: "Study of Valencian promotion offices", url: "https://fundacionexe.org/observatorivalencia/" },
-          { org: "CEMEI (Brazil)", desc: "Rede Observatorio de Igualdade Educativa Inclusiva", url: "https://cemei.vercel.app/" },
-          { org: "Manises Town Council", desc: "Observatory of Educational Equality", url: null },
-          { org: "ACICOM", desc: "Support for various projects", url: "https://acicom.org/" }
+          { id: "apunt", org: "RTVV Àpunt", field: "Language and society", url: "https://www.apuntsdellengua.es/", summary: "A sociological study of Apunts de Llengua. An approach to the social dimension of Valencian through a public audiovisual project, focusing on the relationship between language, institution and citizens.", ethics: "Approaching language as a social practice and a collective right, not merely as an object of study." },
+          { id: "nexe", org: "Nexe Foundation", field: "Language policy", url: "https://fundacionexe.org/observatorivalencia/", summary: "The Observatory of Valencian and a study of Valencian promotion offices. Two projects with the Nexe Foundation that consider both the development of the language and the public services that help promote it.", ethics: "Analysing language policies with regard to their real capacity to expand opportunities and reduce barriers." },
+          { id: "cemei", org: "CEMEI (Brazil)", field: "Educational equality", url: "https://cemei.vercel.app/", summary: "Rede Observatorio de Igualdade Educativa Inclusiva. An initiative developed in Brazil that places equality and inclusion at the centre of educational observation.", ethics: "Making educational inequalities visible so that they can be recognised, discussed and addressed through public responsibility." },
+          { id: "manises", org: "Manises Town Council", field: "Observation and education", url: null, summary: "The Observatory of Educational Equality at Manises Town Council. A project devoted to analysing equality in education and building a better-informed understanding of the local context.", ethics: "Understanding education as a space where equality must be open to rigorous observation and questioning." },
+          { id: "acicom", org: "ACICOM", field: "Social collaboration", url: "https://acicom.org/", summary: "Support for various ACICOM projects. A cross-cutting collaboration that brings social analysis and an ethical perspective to different initiatives.", ethics: "Placing knowledge at the service of shared projects, with attention to context and social usefulness." }
         ]
       },
       pt: {
-        title: "Análise social com perspectiva ética",
-        lead: "Ethos Insight é uma iniciativa de análise social com perspectiva ética desenvolvida por Marc Hernández.",
-        projectsTitle: "Projetos",
-        contactTitle: "Contato",
+        navPresentation: "Apresentação", navProjects: "Projetos", navContact: "Contato",
+        heroKicker: "Análise social · Perspectiva ética",
+        heroTitle: "Compreender a realidade. Atuar com critério ético.",
+        heroLead: "Ethos Insight é uma iniciativa de análise social desenvolvida por Marc Hernández que estuda a língua e a educação como espaços de participação, igualdade e convivência.",
+        heroNote: "Estudos sociológicos, observatórios e colaborações institucionais com uma mesma vocação: compreender para gerar valor público.",
+        presentationTitle: "Projetos que conectam evidência e compromisso social.",
+        presentationP1: "Do estudo sociológico de Apunts de Llengua aos observatórios do valenciano e da igualdade educativa, a Ethos Insight desenvolve projetos que permitem observar com atenção fenômenos complexos: como se promove uma língua, que desigualdades atravessam a educação e como as instituições podem responder.",
+        presentationP2: "A colaboração com RTVV Àpunt, Fundação Nexe, CEMEI do Brasil, Ajuntament de Manises e ACICOM articula uma trajetória diversa com um mesmo ponto de partida: cada dado remete a pessoas, contextos e decisões públicas.",
+        ethicsKicker: "Perspectiva ética", ethicsTitle: "A perspectiva ética não é um acréscimo.",
+        ethicsBody: "É o critério que orienta a análise: escutar antes de concluir, tornar visíveis as desigualdades sem simplificá-las e converter o conhecimento em uma ferramenta útil para a reflexão e a ação. O objetivo não é apenas descrever a realidade, mas contribuir para interpretá-la com rigor, respeito e responsabilidade social.",
+        projectsKicker: "Índice de projetos", projectsTitle: "Projetos",
+        projectsIntro: "Cinco colaborações, um mesmo olhar: compreender o contexto e colocar a análise a serviço da igualdade, da língua e da educação.",
+        projectLabel: "Projeto", projectEthicsLabel: "Perspectiva ética", visitProject: "Visitar o projeto",
+        contactKicker: "Contato", contactTitle: "Vamos conversar sobre o seu projeto.",
+        contactBody: "Se você trabalha em um observatório, um estudo social ou uma iniciativa educativa ou linguística, pode escrever para a Ethos Insight para propor uma colaboração.", emailLabel: "E-mail",
         projects: [
-          { org: "RTVV Àpunt", desc: "Estudo sociológico de Apunts de Llengua", url: "https://www.apuntsdellengua.es/" },
-          { org: "Fundação Nexe", desc: "Observatório do valenciano", extra: "Estudo dos escritórios de promoção do valenciano", url: "https://fundacionexe.org/observatorivalencia/" },
-          { org: "CEMEI (Brasil)", desc: "Rede Observatorio de Igualdade Educativa Inclusiva", url: "https://cemei.vercel.app/" },
-          { org: "Ajuntament de Manises", desc: "Observatório de Igualdade Educativa", url: null },
-          { org: "ACICOM", desc: "Apoio a diversos projetos", url: "https://acicom.org/" }
+          { id: "apunt", org: "RTVV Àpunt", field: "Língua e sociedade", url: "https://www.apuntsdellengua.es/", summary: "Estudo sociológico de Apunts de Llengua. Uma aproximação à dimensão social do valenciano por meio de um projeto audiovisual público, com atenção à relação entre língua, instituição e cidadania.", ethics: "Aproximar-se da língua como prática social e direito coletivo, não apenas como objeto de estudo." },
+          { id: "nexe", org: "Fundação Nexe", field: "Política linguística", url: "https://fundacionexe.org/observatorivalencia/", summary: "Observatório do valenciano e estudo dos escritórios de promoção do valenciano. Dois trabalhos vinculados à Fundação Nexe que permitem considerar tanto a evolução da língua quanto os dispositivos públicos que contribuem para impulsioná-la.", ethics: "Analisar as políticas linguísticas considerando sua capacidade real de ampliar oportunidades e reduzir barreiras." },
+          { id: "cemei", org: "CEMEI (Brasil)", field: "Igualdade educativa", url: "https://cemei.vercel.app/", summary: "Rede Observatorio de Igualdade Educativa Inclusiva. Uma iniciativa desenvolvida no Brasil que coloca a igualdade e a inclusão no centro da observação educativa.", ethics: "Tornar visíveis as desigualdades educativas para que possam ser reconhecidas, discutidas e enfrentadas a partir da responsabilidade pública." },
+          { id: "manises", org: "Ajuntament de Manises", field: "Observação e educação", url: null, summary: "Observatório de Igualdade Educativa do Ajuntament de Manises. Um projeto dedicado à análise da igualdade no âmbito educativo e à construção de um olhar mais informado sobre o território.", ethics: "Entender a educação como um espaço onde a igualdade deve poder ser observada e questionada com rigor." },
+          { id: "acicom", org: "ACICOM", field: "Colaboração social", url: "https://acicom.org/", summary: "Apoio a diversos projetos da ACICOM. Uma colaboração transversal que incorpora a análise social e a perspectiva ética a diferentes iniciativas.", ethics: "Colocar o conhecimento a serviço de projetos compartilhados, com atenção ao contexto e à sua utilidade social." }
         ]
       },
       fr: {
-        title: "Analyse sociale avec une perspective éthique",
-        lead: "Ethos Insight est une initiative d'analyse sociale avec une perspective éthique développée par Marc Hernández.",
-        projectsTitle: "Projets",
-        contactTitle: "Contact",
+        navPresentation: "Présentation", navProjects: "Projets", navContact: "Contact",
+        heroKicker: "Analyse sociale · Perspective éthique",
+        heroTitle: "Comprendre le réel. Agir avec exigence éthique.",
+        heroLead: "Ethos Insight est une initiative d’analyse sociale développée par Marc Hernández, qui étudie la langue et l’éducation comme des espaces de participation, d’égalité et de vie commune.",
+        heroNote: "Études sociologiques, observatoires et collaborations institutionnelles partagent une même vocation : comprendre pour produire de la valeur publique.",
+        presentationTitle: "Des projets qui relient les données et l’engagement social.",
+        presentationP1: "De l’étude sociologique d’Apunts de Llengua aux observatoires du valencien et de l’égalité éducative, Ethos Insight développe des projets qui examinent attentivement des phénomènes complexes : comment promouvoir une langue, quelles inégalités traversent l’éducation et comment les institutions peuvent y répondre.",
+        presentationP2: "Les collaborations avec RTVV Àpunt, la Fondation Nexe, le CEMEI du Brésil, l’Ajuntament de Manises et ACICOM forment un parcours diversifié autour d’un même principe : chaque donnée renvoie à des personnes, des contextes et des décisions publiques.",
+        ethicsKicker: "Perspective éthique", ethicsTitle: "La perspective éthique n’est pas un supplément.",
+        ethicsBody: "Elle constitue le critère qui guide l’analyse : écouter avant de conclure, rendre les inégalités visibles sans les simplifier et transformer la connaissance en outil utile pour la réflexion et l’action. L’objectif n’est pas seulement de décrire la réalité, mais de contribuer à l’interpréter avec rigueur, respect et responsabilité sociale.",
+        projectsKicker: "Index des projets", projectsTitle: "Projets",
+        projectsIntro: "Cinq collaborations, un même regard : comprendre le contexte et mettre l’analyse au service de l’égalité, de la langue et de l’éducation.",
+        projectLabel: "Projet", projectEthicsLabel: "Perspective éthique", visitProject: "Voir le projet",
+        contactKicker: "Contact", contactTitle: "Parlons de votre projet.",
+        contactBody: "Si vous travaillez sur un observatoire, une étude sociale ou une initiative éducative ou linguistique, vous pouvez écrire à Ethos Insight pour proposer une collaboration.", emailLabel: "E-mail",
         projects: [
-          { org: "RTVV Àpunt", desc: "Étude sociologique d'Apunts de Llengua", url: "https://www.apuntsdellengua.es/" },
-          { org: "Fondation Nexe", desc: "Observatoire du valencien", extra: "Étude des bureaux de promotion du valencien", url: "https://fundacionexe.org/observatorivalencia/" },
-          { org: "CEMEI (Brésil)", desc: "Rede Observatorio de Igualdade Educativa Inclusiva", url: "https://cemei.vercel.app/" },
-          { org: "Ajuntament de Manises", desc: "Observatoire de l'Égalité Éducative", url: null },
-          { org: "ACICOM", desc: "Soutien à divers projets", url: "https://acicom.org/" }
+          { id: "apunt", org: "RTVV Àpunt", field: "Langue et société", url: "https://www.apuntsdellengua.es/", summary: "Étude sociologique d’Apunts de Llengua. Une approche de la dimension sociale du valencien à travers un projet audiovisuel public, attentive à la relation entre langue, institution et citoyenneté.", ethics: "Aborder la langue comme une pratique sociale et un droit collectif, et non seulement comme un objet d’étude." },
+          { id: "nexe", org: "Fondation Nexe", field: "Politique linguistique", url: "https://fundacionexe.org/observatorivalencia/", summary: "Observatoire du valencien et étude des bureaux de promotion du valencien. Deux travaux liés à la Fondation Nexe qui permettent d’examiner aussi bien l’évolution de la langue que les dispositifs publics qui contribuent à la promouvoir.", ethics: "Analyser les politiques linguistiques en tenant compte de leur capacité réelle à élargir les possibilités et à réduire les obstacles." },
+          { id: "cemei", org: "CEMEI (Brésil)", field: "Égalité éducative", url: "https://cemei.vercel.app/", summary: "Rede Observatorio de Igualdade Educativa Inclusiva. Une initiative développée au Brésil qui place l’égalité et l’inclusion au centre de l’observation éducative.", ethics: "Rendre visibles les inégalités éducatives afin qu’elles puissent être reconnues, discutées et traitées dans le cadre de la responsabilité publique." },
+          { id: "manises", org: "Ajuntament de Manises", field: "Observation et éducation", url: null, summary: "Observatoire de l’égalité éducative de l’Ajuntament de Manises. Un projet consacré à l’analyse de l’égalité dans le domaine éducatif et à la construction d’un regard mieux informé sur le territoire.", ethics: "Comprendre l’éducation comme un espace où l’égalité doit pouvoir être observée et questionnée avec rigueur." },
+          { id: "acicom", org: "ACICOM", field: "Collaboration sociale", url: "https://acicom.org/", summary: "Soutien à divers projets d’ACICOM. Une collaboration transversale qui apporte l’analyse sociale et la perspective éthique à différentes initiatives.", ethics: "Mettre la connaissance au service de projets partagés, avec une attention particulière au contexte et à leur utilité sociale." }
         ]
       },
       it: {
-        title: "Analisi sociale con prospettiva etica",
-        lead: "Ethos Insight è un'iniziativa di analisi sociale con prospettiva etica sviluppata da Marc Hernández.",
-        projectsTitle: "Progetti",
-        contactTitle: "Contatto",
+        navPresentation: "Presentazione", navProjects: "Progetti", navContact: "Contatto",
+        heroKicker: "Analisi sociale · Prospettiva etica",
+        heroTitle: "Comprendere la realtà. Agire con criterio etico.",
+        heroLead: "Ethos Insight è un’iniziativa di analisi sociale sviluppata da Marc Hernández che studia lingua ed educazione come spazi di partecipazione, uguaglianza e convivenza.",
+        heroNote: "Studi sociologici, osservatori e collaborazioni istituzionali con una stessa vocazione: comprendere per generare valore pubblico.",
+        presentationTitle: "Progetti che collegano evidenza e impegno sociale.",
+        presentationP1: "Dallo studio sociologico di Apunts de Llengua agli osservatori del valenciano e dell’uguaglianza educativa, Ethos Insight sviluppa progetti che osservano con attenzione fenomeni complessi: come si promuove una lingua, quali disuguaglianze attraversano l’educazione e come le istituzioni possono rispondere.",
+        presentationP2: "La collaborazione con RTVV Àpunt, Fondazione Nexe, CEMEI del Brasile, Ajuntament de Manises e ACICOM articola un percorso diversificato con uno stesso punto di partenza: ogni dato rimanda a persone, contesti e decisioni pubbliche.",
+        ethicsKicker: "Prospettiva etica", ethicsTitle: "La prospettiva etica non è un’aggiunta.",
+        ethicsBody: "È il criterio che orienta l’analisi: ascoltare prima di concludere, rendere visibili le disuguaglianze senza semplificarle e trasformare la conoscenza in uno strumento utile per la riflessione e l’azione. L’obiettivo non è solo descrivere la realtà, ma contribuire a interpretarla con rigore, rispetto e responsabilità sociale.",
+        projectsKicker: "Indice dei progetti", projectsTitle: "Progetti",
+        projectsIntro: "Cinque collaborazioni, uno stesso sguardo: comprendere il contesto e mettere l’analisi al servizio di uguaglianza, lingua ed educazione.",
+        projectLabel: "Progetto", projectEthicsLabel: "Prospettiva etica", visitProject: "Visita il progetto",
+        contactKicker: "Contatto", contactTitle: "Parliamo del tuo progetto.",
+        contactBody: "Se lavori a un osservatorio, a uno studio sociale o a un’iniziativa educativa o linguistica, puoi scrivere a Ethos Insight per proporre una collaborazione.", emailLabel: "E-mail",
         projects: [
-          { org: "RTVV Àpunt", desc: "Studio sociologico di Apunts de Llengua", url: "https://www.apuntsdellengua.es/" },
-          { org: "Fondazione Nexe", desc: "Osservatorio del valenciano", extra: "Studio degli uffici di promozione del valenciano", url: "https://fundacionexe.org/observatorivalencia/" },
-          { org: "CEMEI (Brasile)", desc: "Rede Observatorio de Igualdade Educativa Inclusiva", url: "https://cemei.vercel.app/" },
-          { org: "Ajuntament de Manises", desc: "Osservatorio dell'Uguaglianza Educativa", url: null },
-          { org: "ACICOM", desc: "Supporto a diversi progetti", url: "https://acicom.org/" }
+          { id: "apunt", org: "RTVV Àpunt", field: "Lingua e società", url: "https://www.apuntsdellengua.es/", summary: "Studio sociologico di Apunts de Llengua. Un avvicinamento alla dimensione sociale del valenciano attraverso un progetto audiovisivo pubblico, con attenzione alla relazione tra lingua, istituzione e cittadinanza.", ethics: "Avvicinarsi alla lingua come pratica sociale e diritto collettivo, non soltanto come oggetto di studio." },
+          { id: "nexe", org: "Fondazione Nexe", field: "Politica linguistica", url: "https://fundacionexe.org/observatorivalencia/", summary: "Osservatorio del valenciano e studio degli uffici di promozione del valenciano. Due lavori legati alla Fondazione Nexe che consentono di considerare sia l’evoluzione della lingua sia i dispositivi pubblici che contribuiscono a promuoverla.", ethics: "Analizzare le politiche linguistiche tenendo conto della loro reale capacità di ampliare le opportunità e ridurre le barriere." },
+          { id: "cemei", org: "CEMEI (Brasile)", field: "Uguaglianza educativa", url: "https://cemei.vercel.app/", summary: "Rede Observatorio de Igualdade Educativa Inclusiva. Un’iniziativa sviluppata in Brasile che pone uguaglianza e inclusione al centro dell’osservazione educativa.", ethics: "Rendere visibili le disuguaglianze educative affinché possano essere riconosciute, discusse e affrontate attraverso la responsabilità pubblica." },
+          { id: "manises", org: "Ajuntament de Manises", field: "Osservazione ed educazione", url: null, summary: "Osservatorio dell’uguaglianza educativa dell’Ajuntament de Manises. Un progetto dedicato all’analisi dell’uguaglianza in ambito educativo e alla costruzione di uno sguardo più informato sul territorio.", ethics: "Intendere l’educazione come uno spazio in cui l’uguaglianza deve poter essere osservata e discussa con rigore." },
+          { id: "acicom", org: "ACICOM", field: "Collaborazione sociale", url: "https://acicom.org/", summary: "Supporto a diversi progetti di ACICOM. Una collaborazione trasversale che integra analisi sociale e prospettiva etica in differenti iniziative.", ethics: "Mettere la conoscenza al servizio di progetti condivisi, con attenzione al contesto e alla loro utilità sociale." }
         ]
       }
     };
 
-    const arrowIcon = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+    const arrowIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+    const sectionNames = ["presentacion", "proyectos", "contacto"];
+    let currentLanguage = "ca";
+    let currentProject = 0;
+    let currentSection = "presentacion";
 
-    function createProjectRow(project) {
-      const row = document.createElement(project.url ? "a" : "div");
-      row.className = "project-row";
-      if (project.url) {
-        row.href = project.url;
-        row.target = "_blank";
-        row.rel = "noopener";
+    function activateSection(section, updateHash = true) {
+      if (!sectionNames.includes(section)) section = "presentacion";
+      currentSection = section;
+      sectionNames.forEach(name => {
+        const panel = document.getElementById(name);
+        const tab = document.querySelector(`[data-section="${name}"]`);
+        const selected = name === section;
+        panel.hidden = !selected;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      if (updateHash) {
+        try { history.replaceState(null, "", `#${section}`); } catch (error) {}
       }
-
-      const org = document.createElement("span");
-      org.className = "project-org";
-      org.textContent = project.org;
-
-      const desc = document.createElement("span");
-      desc.className = "project-desc";
-      desc.textContent = project.desc + (project.extra ? " · " + project.extra : "");
-
-      row.append(org, desc);
-      if (project.url) row.insertAdjacentHTML("beforeend", arrowIcon);
-      return row;
     }
 
-    function render(lang) {
+    function renderProject(animate = false) {
+      const t = I18N[currentLanguage];
+      const project = t.projects[currentProject];
+      document.getElementById("projectNumber").textContent = `${t.projectLabel} ${String(currentProject + 1).padStart(2, "0")} / 05`;
+      document.getElementById("projectField").textContent = project.field;
+      document.getElementById("projectName").textContent = project.org;
+      document.getElementById("projectSummary").textContent = project.summary;
+      document.getElementById("projectEthics").textContent = project.ethics;
+
+      const panel = document.getElementById("projectPanel");
+      panel.setAttribute("aria-labelledby", `project-tab-${project.id}`);
+      const linkWrap = document.getElementById("projectLinkWrap");
+      linkWrap.replaceChildren();
+      if (project.url) {
+        const link = document.createElement("a");
+        link.className = "project-link";
+        link.href = project.url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        const label = document.createElement("span");
+        label.textContent = t.visitProject;
+        link.appendChild(label);
+        link.insertAdjacentHTML("beforeend", arrowIcon);
+        linkWrap.appendChild(link);
+      }
+
+      if (animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && panel.animate) {
+        panel.animate(
+          [{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "translateY(0)" }],
+          { duration: 180, easing: "ease-out" }
+        );
+      }
+    }
+
+    function buildProjectTabs() {
+      const t = I18N[currentLanguage];
+      const tablist = document.getElementById("projectTabs");
+      tablist.setAttribute("aria-label", t.projectsTitle);
+      const fragment = document.createDocumentFragment();
+      t.projects.forEach((project, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.id = `project-tab-${project.id}`;
+        button.setAttribute("role", "tab");
+        button.setAttribute("aria-controls", "projectPanel");
+        button.setAttribute("aria-selected", String(index === currentProject));
+        button.tabIndex = index === currentProject ? 0 : -1;
+        button.dataset.project = String(index);
+        button.textContent = project.org;
+        fragment.appendChild(button);
+      });
+      tablist.replaceChildren(fragment);
+    }
+
+    function selectProject(index, focus = false) {
+      const total = I18N[currentLanguage].projects.length;
+      currentProject = (index + total) % total;
+      document.querySelectorAll("#projectTabs [role='tab']").forEach((tab, tabIndex) => {
+        const selected = tabIndex === currentProject;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      renderProject(true);
+      if (focus) document.querySelector(`#projectTabs [data-project="${currentProject}"]`).focus();
+    }
+
+    function renderLanguage(lang) {
+      if (!I18N[lang]) lang = "ca";
+      currentLanguage = lang;
       const t = I18N[lang];
       document.documentElement.lang = lang;
-      document.title = `Ethos Insight — ${t.title}`;
-      document.querySelector('meta[name="description"]').content = t.lead;
+      document.title = `Ethos Insight — ${t.heroTitle}`;
+      document.querySelector('meta[name="description"]').content = t.heroLead;
       document.querySelectorAll("[data-i18n]").forEach(element => {
         element.textContent = t[element.dataset.i18n];
       });
-
-      const list = document.getElementById("projectsList");
-      const fragment = document.createDocumentFragment();
-      t.projects.forEach(project => {
-        const item = document.createElement("li");
-        item.appendChild(createProjectRow(project));
-        fragment.appendChild(item);
-      });
-      list.replaceChildren(fragment);
-
-      document.querySelectorAll("nav.lang button").forEach(button => {
+      document.querySelectorAll(".lang button").forEach(button => {
         const selected = button.dataset.lang === lang;
         button.classList.toggle("active", selected);
         button.setAttribute("aria-pressed", String(selected));
       });
-
+      buildProjectTabs();
+      renderProject(false);
       try { localStorage.setItem("ethos-lang", lang); } catch (error) {}
     }
 
-    document.querySelectorAll("nav.lang button").forEach(button => {
-      button.addEventListener("click", () => render(button.dataset.lang));
+    document.querySelector(".primary-tabs").addEventListener("click", event => {
+      const tab = event.target.closest("[data-section]");
+      if (tab) activateSection(tab.dataset.section);
+    });
+    document.querySelector(".primary-tabs").addEventListener("keydown", event => {
+      const tabs = [...document.querySelectorAll(".primary-tabs [role='tab']")];
+      const current = tabs.indexOf(document.activeElement);
+      if (current < 0) return;
+      let next = current;
+      if (event.key === "ArrowRight") next = (current + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      tabs[next].focus();
+      activateSection(tabs[next].dataset.section);
     });
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("projectTabs").addEventListener("click", event => {
+      const tab = event.target.closest("[data-project]");
+      if (tab) selectProject(Number(tab.dataset.project));
+    });
+    document.getElementById("projectTabs").addEventListener("keydown", event => {
+      const tabs = [...document.querySelectorAll("#projectTabs [role='tab']")];
+      const current = tabs.indexOf(document.activeElement);
+      if (current < 0) return;
+      let next = current;
+      if (["ArrowRight", "ArrowDown"].includes(event.key)) next = (current + 1) % tabs.length;
+      else if (["ArrowLeft", "ArrowUp"].includes(event.key)) next = (current - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      selectProject(next, true);
+    });
 
-    let initialLanguage = "ca";
+    document.querySelector(".brand").addEventListener("click", event => {
+      event.preventDefault();
+      activateSection("presentacion");
+    });
+    document.querySelectorAll(".lang button").forEach(button => {
+      button.addEventListener("click", () => renderLanguage(button.dataset.lang));
+    });
+
     try {
       const savedLanguage = localStorage.getItem("ethos-lang");
-      if (savedLanguage && I18N[savedLanguage]) initialLanguage = savedLanguage;
+      if (savedLanguage && I18N[savedLanguage]) currentLanguage = savedLanguage;
     } catch (error) {}
-    render(initialLanguage);
+    renderLanguage(currentLanguage);
+
+    const legacyHashes = { "#about": "presentacion", "#projects": "proyectos", "#contact": "contacto" };
+    const requestedSection = location.hash.slice(1);
+    activateSection(legacyHashes[location.hash] || (sectionNames.includes(requestedSection) ? requestedSection : "presentacion"), false);
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
